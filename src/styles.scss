@@ -1,0 +1,26 @@
+/* You can add global styles to this file, and also import other style files */
+@use '@infragistics/igniteui-angular/theming' as *;
+
+$my-palette: palette(
+  $primary: #1976d2,
+  $secondary: #ff9800,
+  $surface: #fafafa,
+);
+
+@include core();
+@include theme($palette: $my-palette, $schema: $light-material-schema);
+
+.igx-grid-th--number {
+  /* デフォルトの flex-end（右端寄せ）を上書きし、他の列と同じ左揃えにする */
+  justify-content: flex-start;
+  /* タイトルテキスト自体も左揃えに統一する */
+  text-align: start;
+  .igx-grid-th__icons {
+    /* デフォルトの order: -1 を order: 1 に上書きしてアイコン領域をタイトルの右側に移動させる */
+    order: 1;
+    /* 数値列はデフォルトで .sort-icon に order: 1 が設定されているため、order: 0 にリセットする */
+    .sort-icon {
+      order: 0;
+    }
+  }
+}
